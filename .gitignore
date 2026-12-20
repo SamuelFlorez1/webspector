@@ -1,0 +1,6 @@
+.webspector/
+.webspector-state.json
+webspector-report.html
+node_modules/
+*.log
+.DS_Store

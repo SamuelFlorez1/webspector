@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>webspector — reporte de {{URL}}</title>
+<style>
+  :root {
+    --bg: #0f1115;
+    --panel: #171a21;
+    --border: #262a33;
+    --fg: #e6e8ec;
+    --muted: #8a8f9b;
+    --alta: #d9534f;
+    --media: #e0a64a;
+    --baja: #6a9a6a;
+    --accent: #4e8cff;
+  }
+  @media (prefers-color-scheme: light) {
+    :root { --bg:#fafafa;--panel:#fff;--border:#e3e5ea;--fg:#1a1d23;--muted:#6a6e78; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:15px/1.5 -apple-system,system-ui,sans-serif; }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 32px 20px 80px; }
+  header { display:flex; align-items:center; justify-content:space-between; margin-bottom:24px; }
+  h1 { margin:0; font-size:22px; font-weight:600; }
+  .url { color:var(--muted); font-size:13px; margin-top:2px; }
+  .grade { font-size:48px; font-weight:700; line-height:1; padding:14px 20px; border-radius:10px; min-width:80px; text-align:center; color:#fff; }
+  .grade-A { background:#4a8f4a; }
+  .grade-B { background:#7a9c3f; }
+  .grade-C { background:#c8993a; }
+  .grade-D { background:#d47a3a; }
+  .grade-F { background:#c0493f; }
+  .summary { display:grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap:10px; margin-bottom:28px; }
+  .stat { background:var(--panel); border:1px solid var(--border); border-radius:8px; padding:12px 14px; }
+  .stat .n { font-size:22px; font-weight:600; }
+  .stat .l { color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.04em; }
+  section { margin-bottom:28px; }
+  h2 { font-size:15px; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); margin:0 0 10px; font-weight:600; }
+  details { background:var(--panel); border:1px solid var(--border); border-radius:8px; margin-bottom:8px; }
+  details[data-sev="alta"] { border-left:3px solid var(--alta); }
+  details[data-sev="media"] { border-left:3px solid var(--media); }
+  details[data-sev="baja"] { border-left:3px solid var(--baja); }
+  summary { list-style:none; cursor:pointer; padding:12px 16px; display:flex; align-items:center; gap:10px; }
+  summary::-webkit-details-marker { display:none; }
+  .pill { font-size:11px; padding:2px 7px; border-radius:4px; font-weight:600; text-transform:uppercase; letter-spacing:.04em; }
+  .pill-alta { background:var(--alta); color:#fff; }
+  .pill-media { background:var(--media); color:#000; }
+  .pill-baja { background:var(--baja); color:#fff; }
+  .title { flex:1; font-weight:500; }
+  .where { color:var(--muted); font-size:12px; font-family: ui-monospace, "SF Mono", monospace; }
+  .body { padding: 0 16px 16px; color:var(--fg); }
+  .body h3 { font-size:13px; margin:14px 0 4px; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; }
+  .body p { margin:4px 0; }
+  code, pre { font-family: ui-monospace, "SF Mono", monospace; font-size:13px; }
+  pre { background:rgba(0,0,0,0.3); padding:10px 12px; border-radius:6px; overflow-x:auto; }
+  @media (prefers-color-scheme: light) { pre { background: #f0f1f4; } }
+  .video-btn { display:inline-flex; align-items:center; gap:6px; background:var(--alta); color:#fff; padding:6px 12px; border-radius:6px; text-decoration:none; font-size:13px; font-weight:500; margin-top:8px; }
+  footer { color:var(--muted); font-size:12px; margin-top:40px; text-align:center; }
+  footer a { color:var(--accent); }
+  .empty { background:var(--panel); border:1px dashed var(--border); border-radius:8px; padding:20px; text-align:center; color:var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>webspector — reporte</h1>
+      <div class="url">{{URL}} · {{RAN_AT}}</div>
+    </div>
+    <div class="grade grade-{{GRADE}}">{{GRADE}}</div>
+  </header>
+
+  <div class="summary">
+    <div class="stat"><div class="n">{{COUNT_ALTA}}</div><div class="l">alta</div></div>
+    <div class="stat"><div class="n">{{COUNT_MEDIA}}</div><div class="l">media</div></div>
+    <div class="stat"><div class="n">{{COUNT_BAJA}}</div><div class="l">baja</div></div>
+    <div class="stat"><div class="n">{{STACK}}</div><div class="l">stack</div></div>
+  </div>
+
+  <section>
+    <h2>Seguridad</h2>
+    {{SECURITY_FINDINGS}}
+  </section>
+
+  <section>
+    <h2>Rendimiento</h2>
+    {{PERF_FINDINGS}}
+  </section>
+
+  {{SKIPPED_SECTION}}
+
+  <footer>
+    generado por <a href="https://github.com/">webspector</a> · los arreglos están en <code>webspector-fixes.md</code>
+  </footer>
+</div>
+</body>
+</html>
